@@ -5,13 +5,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=dawn
-PKG_SOURCE_DATE:=2026-11-28
-PKG_RELEASE:=1
+PKG_SOURCE_DATE:=2026-12-11
+PKG_VERSION:=20261211
 
-PKG_SOURCE_PROTO:=git
-PKG_SOURCE_URL:=https://github.com/berlin-open-wireless-lab/DAWN.git
-PKG_SOURCE_VERSION:=d5bdd2efee15cb427236806b79453343a2ac6e1a
-PKG_MIRROR_HASH:=a7f806be95f638d3ef8276f615959892a7f539977535827720eb36e2743d3c0c
+PKG_SOURCE_URL:=https://codeload.github.com/fakemesh/dawn/tar.gz/$(PKG_VERSION)?
+PKG_HASH:=a5f0e19af6e5a0778d892c6d2702782fef06198aff0c9cb04bd081baa34076bd
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 
 PKG_MAINTAINER:=Nick Hainke <vincent@systemli.org>
 PKG_LICENSE:=GPL-2.0-only
