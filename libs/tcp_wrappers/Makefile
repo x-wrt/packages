@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tcp_wrappers
 PKG_VERSION:=7.6
-PKG_RELEASE:=4
+PKG_RELEASE:=5
 
 PKG_SOURCE:=$(PKG_NAME)_$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=http://ftp.porcupine.org/pub/security
@@ -31,7 +31,9 @@ define Package/libwrap
   MAINTAINER:=Peter Wagner <tripolar@gmx.at>
 endef
 
-TARGET_CFLAGS += $(FPIC) -Wall -std=gnu17
+# The shared library link uses CC directly without LDFLAGS.
+TARGET_CC += $(FPIC)
+TARGET_CFLAGS += -Wall -std=gnu17
 
 define Build/Compile
 	$(MAKE) -C $(PKG_BUILD_DIR) \
