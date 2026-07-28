@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=lsqlite3
 PKG_VERSION:=0.9.5
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=lsqlite3_fsl09y.zip
 PKG_SOURCE_URL:=https://lua.sqlite.org/home/zip/
@@ -52,7 +52,7 @@ Package/lsqlite3-lua5.3/description = $(Package/lsqlite3/default/description)
 
 TARGET_CFLAGS += $(FPIC) -std=gnu99
 TARGET_CPPFLAGS += -DLUA_USE_LINUX
-TARGET_LDFLAGS += -lsqlite3 -lpthread
+TARGET_LDFLAGS += $(FPIC) -lsqlite3 -lpthread
 
 ifeq ($(BUILD_VARIANT),lua-53)
   TARGET_CFLAGS += -I$(STAGING_DIR)/usr/include/lua5.3
