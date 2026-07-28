@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=miniupnpd
 PKG_VERSION:=20261007
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE_URL:=https://codeload.github.com/x-wrt/miniupnp/tar.gz/$(PKG_VERSION)?
 PKG_HASH:=cc17732b8c94e300366578b9b621ab3c076592db326aaa80947ca59b8fae602f
@@ -89,7 +89,7 @@ CONFIGURE_ARGS = \
 	--vendorcfg
 
 TARGET_CFLAGS += $(FPIC)
-TARGET_LDFLAGS += -Wl,--gc-sections,--as-needed
+TARGET_LDFLAGS += -Wl,--gc-sections,--as-needed $(FPIC)
 
 ifeq ($(BUILD_VARIANT),iptables)
 ifeq ($(filter $(ARCH),mips mipsel),)
