@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=i2c-tools
 PKG_VERSION:=4.4
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:=@KERNEL/software/utils/i2c-tools
@@ -72,6 +72,8 @@ endef
 PYTHON3_PKG_BUILD_PATH:=py-smbus
 PYTHON3_PKG_WHEEL_NAME:=smbus
 PYTHON3_PKG_WHEEL_VERSION:=1.1
+
+TARGET_LDFLAGS += $(FPIC)
 
 define Build/Compile
 	$(MAKE) -C $(PKG_BUILD_DIR) \
