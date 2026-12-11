@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Chen Minqiang <ptpt52@gmail.com>
+Date: Sat, 12 Dec 2026 02:12:56 +0800
+Subject: [PATCH] ap-monitor: check libpcap filter and capture results
+
+libpcap 1.11 marks these return values as warn_unused_result. Report
+filter and capture failures, release the compiled filter after installing
+it, and treat an explicit break from the capture loop as a normal exit.
+
+Upstream-Status: Pending
+--- a/monitor.c
++++ b/monitor.c
+@@ -178,6 +178,8 @@ int main(int argc, char **argv)
+ {
+ 	static char errbuf[PCAP_ERRBUF_SIZE];
+ 	struct bpf_program fp;
++	int exit_code = -1;
++	int ret;
+ 
+ 	if (argc != 2) {
+ 		fprintf(stderr, "Usage: %s <interface>\n", argv[0]);
+@@ -190,8 +192,16 @@ int main(int argc, char **argv)
+ 			return 1;
+ 	}
+ 
+-	pcap_compile(pcap, &fp, "port "APMGR_PORT_STR, 1, PCAP_NETMASK_UNKNOWN);
+-	pcap_setfilter(pcap, &fp);
++	if (pcap_compile(pcap, &fp, "port "APMGR_PORT_STR, 1, PCAP_NETMASK_UNKNOWN) < 0) {
++		fprintf(stderr, "pcap_compile: %s\n", pcap_geterr(pcap));
++		goto out;
++	}
++	ret = pcap_setfilter(pcap, &fp);
++	pcap_freecode(&fp);
++	if (ret < 0) {
++		fprintf(stderr, "pcap_setfilter: %s\n", pcap_geterr(pcap));
++		goto out;
++	}
+ 
+ 	switch (pcap_datalink(pcap)) {
+ 	case DLT_EN10MB:
+@@ -202,11 +212,17 @@ int main(int argc, char **argv)
+ 		break;
+ 	default:
+ 		fprintf(stderr, "Invalid link type\n");
+-		return -1;
++		goto out;
+ 	}
+ 
+-	pcap_loop(pcap, 0, recv_packet, NULL);
+-	pcap_close(pcap);
++	ret = pcap_loop(pcap, 0, recv_packet, NULL);
++	if (ret < 0 && ret != PCAP_ERROR_BREAK) {
++		fprintf(stderr, "pcap_loop: %s\n", pcap_geterr(pcap));
++		goto out;
++	}
++	exit_code = 0;
+ 
+-	return 0;
++out:
++	pcap_close(pcap);
++	return exit_code;
+ }
